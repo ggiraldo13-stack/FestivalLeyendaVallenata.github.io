@@ -68,7 +68,7 @@
     <header class="sticky top-0 z-40 border-b border-stone-200 bg-white/95 shadow-sm backdrop-blur-md">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-6">
             <a href="#inicio" class="shrink-0" aria-label="Festival de la Leyenda Vallenata, inicio">
-                <img src="assets/festival-logo.png" alt="Fundación Festival de la Leyenda Vallenata" class="h-auto w-52 sm:w-60 md:w-64">
+                <img src="assets/festival-logo.png" alt="Fundación Festival de la Leyenda Vallenata" class="h-auto w-36 sm:w-52 md:w-64">
             </a>
 
             <nav class="hidden items-center gap-5 font-semibold text-sm text-stone-700 lg:flex" aria-label="Navegación principal">
@@ -81,6 +81,9 @@
             </nav>
 
             <div class="flex shrink-0 items-center gap-2">
+                <button id="admin-toggle" type="button" aria-label="Administrar votación" aria-expanded="false" aria-controls="admin-panel" onclick="toggleAdminPanel()" class="inline-flex shrink-0 items-center gap-2 rounded-full bg-valledupar-navy px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-800 sm:px-4">
+                    <i class="fa-solid fa-gear"></i><span class="hidden sm:inline">Administrar votación</span>
+                </button>
                 <button onclick="toggleModal('modal-salud')" aria-label="Ver puntos de salud y auxilio" class="flex items-center gap-2 rounded-full bg-valledupar-red px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-red-800">
                     <i class="fa-solid fa-kit-medical text-sm"></i>
                     <span class="hidden sm:inline">Puntos de auxilio</span>
@@ -421,13 +424,7 @@
             </div>
 
             <div class="mt-10 border-t border-slate-200 pt-6">
-                <div class="text-center">
-                    <button id="admin-toggle" type="button" aria-expanded="false" aria-controls="admin-panel" onclick="toggleAdminPanel()" class="inline-flex items-center gap-2 rounded-full bg-valledupar-navy px-5 py-3 text-sm font-bold text-white transition hover:bg-slate-800">
-                        <i class="fa-solid fa-gear"></i> Administrar votación
-                    </button>
-                </div>
-
-                <div id="admin-panel" class="hidden mt-6 rounded-3xl border border-slate-200 bg-slate-50 p-5 sm:p-8">
+                <div id="admin-panel" class="hidden scroll-mt-24 rounded-3xl border border-slate-200 bg-slate-50 p-5 sm:p-8">
                     <div class="mb-6">
                         <span class="text-areandina-green text-xs font-black uppercase tracking-widest">Panel de gestión</span>
                         <h3 class="mt-1 text-2xl font-extrabold text-valledupar-blue">Administración de votación</h3>
@@ -689,6 +686,9 @@
             const isExpanded = button.getAttribute('aria-expanded') === 'true';
             panel.classList.toggle('hidden', isExpanded);
             button.setAttribute('aria-expanded', String(!isExpanded));
+            if (!isExpanded) {
+                panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         }
 
         async function apiRequest(path, options = {}) {
