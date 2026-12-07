@@ -10,7 +10,7 @@ API Node.js y PostgreSQL para categorías, participantes, jueces y votos. El sit
 ## Ejecución local
 
 1. Crea una base de datos PostgreSQL llamada `festival_vallenato`.
-2. Copia `.env.example` a `.env` y establece `DATABASE_URL`, `ADMIN_EMAIL` y `ADMIN_PASSWORD`.
+2. Copia `.env.example` a `.env` y establece `DATABASE_URL`, `ADMIN_EMAIL` y `ADMIN_PASSWORD`. Si ejecutas `neon deploy` desde la raíz del repositorio, la API carga primero las variables de `../.env.local` y usa `backend/.env` como respaldo local.
 3. Genera secretos independientes de al menos 32 caracteres para `JWT_SECRET` y `VOTER_ID_HMAC_SECRET`. No los publiques ni los reutilices.
 4. Instala y ejecuta:
 
