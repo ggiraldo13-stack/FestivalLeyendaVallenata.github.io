@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="festival-api-url" content="https://festivalleyendavallenata-github-io.onrender.com/api">
+    <title>Administración de votación | Festival de la Leyenda Vallenata</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        areandina: { green: '#007A33', magenta: '#E2007A', lightgreen: '#00A846' },
+                        valledupar: { blue: '#211B18', red: '#A9232B', navy: '#171310' },
+                        festival: { gold: '#D4A246', darkgold: '#A97B27', cream: '#F7F4ED' }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Playfair Display', 'Georgia', 'serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F7F4ED;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased">
+    <header class="border-b border-stone-200 bg-white shadow-sm">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-6">
+            <a href="index.html" aria-label="Volver al sitio del Festival">
+                <img src="assets/festival-logo.png" alt="Fundación Festival de la Leyenda Vallenata" class="h-auto w-36 sm:w-52">
+            </a>
+            <a href="index.html" class="inline-flex items-center gap-2 rounded-full border border-stone-300 px-4 py-2 text-sm font-bold text-valledupar-navy transition hover:bg-festival-cream">
+                <i class="fa-solid fa-arrow-left"></i><span>Volver al sitio</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-4 py-10 md:px-6">
+        <section class="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm sm:p-8">
+            <div class="mb-6">
+                <span class="text-xs font-black uppercase tracking-widest text-areandina-green">Panel de gestión</span>
+                <h1 class="mt-1 text-2xl font-extrabold text-valledupar-blue">Administración de votación</h1>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">Registra las categorías del certamen, asigna cada participante a una categoría y lleva el registro de los jueces.</p>
+                <p class="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
+                    <i class="fa-solid fa-triangle-exclamation mr-1"></i>
+                    La información se guarda en el servidor. El documento del votante se usa para limitar votos por categoría y no se almacena en claro; esta validación no confirma la identidad con fuentes oficiales.
+                </p>
+                <p id="admin-status" role="status" aria-live="polite" class="mt-3 text-sm font-semibold text-slate-600">Inicia sesión para administrar las categorías, participantes y jueces.</p>
+            </div>
+
+            <form id="admin-login-form" class="mx-auto max-w-md space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div>
+                    <label for="admin-email" class="mb-1 block text-xs font-bold text-slate-700">Correo del administrador</label>
+                    <input id="admin-email" name="email" type="email" autocomplete="username" required maxlength="254" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-areandina-green">
+                </div>
+                <div>
+                    <label for="admin-password" class="mb-1 block text-xs font-bold text-slate-700">Contraseña</label>
+                    <input id="admin-password" name="password" type="password" autocomplete="current-password" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-areandina-green">
+                </div>
+                <button type="submit" class="w-full rounded-xl bg-valledupar-navy px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">Iniciar sesión</button>
+            </form>
+
+            <div id="admin-forms" class="hidden">
+                <div class="mb-4 flex justify-end">
+                    <button id="admin-logout" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-100">Cerrar sesión</button>
+                </div>
+                <div class="grid gap-6 xl:grid-cols-3">
+                    <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                        <h2 class="mb-4 font-extrabold text-valledupar-blue"><i class="fa-solid fa-list-check mr-2 text-festival-darkgold"></i>Categorías</h2>
+                        <form id="category-form" class="space-y-3">
+                            <div>
+                                <label for="category-name" class="mb-1 block text-xs font-bold text-slate-700">Nombre de la categoría</label>
+                                <input id="category-name" name="name" required maxlength="80" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-festival-gold">
+                            </div>
+                            <div>
+                                <label for="category-description" class="mb-1 block text-xs font-bold text-slate-700">Descripción (opcional)</label>
+                                <input id="category-description" name="description" maxlength="160" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-festival-gold">
+                            </div>
+                            <button type="submit" class="w-full rounded-xl bg-valledupar-navy px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">Registrar categoría</button>
+                        </form>
+                        <div class="mt-5">
+                            <h3 class="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-500">Categorías registradas</h3>
+                            <ul id="category-list" class="space-y-2" aria-live="polite"></ul>
+                        </div>
+                    </article>
+
+                    <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                        <h2 class="mb-4 font-extrabold text-valledupar-blue"><i class="fa-solid fa-users mr-2 text-areandina-green"></i>Participantes</h2>
+                        <form id="participant-form" class="space-y-3">
+                            <div>
+                                <label for="participant-name" class="mb-1 block text-xs font-bold text-slate-700">Nombre del participante</label>
+                                <input id="participant-name" name="name" required maxlength="100" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-areandina-green">
+                            </div>
+                            <div>
+                                <label for="participant-category" class="mb-1 block text-xs font-bold text-slate-700">Categoría</label>
+                                <select id="participant-category" name="categoryId" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-areandina-green"></select>
+                            </div>
+                            <button id="participant-submit" type="submit" class="w-full rounded-xl bg-areandina-green px-4 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-700">Registrar participante</button>
+                        </form>
+                        <div class="mt-5">
+                            <h3 class="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-500">Participantes registrados</h3>
+                            <ul id="participant-list" class="space-y-2" aria-live="polite"></ul>
+                        </div>
+                    </article>
+
+                    <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                        <h2 class="mb-4 font-extrabold text-valledupar-blue"><i class="fa-solid fa-scale-balanced mr-2 text-areandina-magenta"></i>Jueces</h2>
+                        <form id="judge-form" class="space-y-3">
+                            <div>
+                                <label for="judge-name" class="mb-1 block text-xs font-bold text-slate-700">Nombre del juez</label>
+                                <input id="judge-name" name="name" required maxlength="100" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-areandina-magenta">
+                            </div>
+                            <div>
+                                <label for="judge-specialty" class="mb-1 block text-xs font-bold text-slate-700">Especialidad (opcional)</label>
+                                <input id="judge-specialty" name="specialty" maxlength="100" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-areandina-magenta">
+                            </div>
+                            <button type="submit" class="w-full rounded-xl bg-areandina-magenta px-4 py-2.5 text-sm font-bold text-white transition hover:bg-pink-700">Registrar juez</button>
+                        </form>
+                        <div class="mt-5">
+                            <h3 class="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-500">Jueces registrados</h3>
+                            <ul id="judge-list" class="space-y-2" aria-live="polite"></ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="admin.js"></script>
+</body>
+</html>

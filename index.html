@@ -81,9 +81,9 @@
             </nav>
 
             <div class="flex shrink-0 items-center gap-2">
-                <button id="admin-toggle" type="button" aria-label="Administrar votación" aria-expanded="false" aria-controls="admin-panel" onclick="toggleAdminPanel()" class="inline-flex shrink-0 items-center gap-2 rounded-full bg-valledupar-navy px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-800 sm:px-4">
+                <a href="admin.html" target="_blank" rel="noopener noreferrer" aria-label="Administrar votación (se abre en una pestaña nueva)" class="inline-flex shrink-0 items-center gap-2 rounded-full bg-valledupar-navy px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-800 sm:px-4">
                     <i class="fa-solid fa-gear"></i><span class="hidden sm:inline">Administrar votación</span>
-                </button>
+                </a>
                 <button onclick="toggleModal('modal-salud')" aria-label="Ver puntos de salud y auxilio" class="flex items-center gap-2 rounded-full bg-valledupar-red px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-red-800">
                     <i class="fa-solid fa-kit-medical text-sm"></i>
                     <span class="hidden sm:inline">Puntos de auxilio</span>
@@ -423,96 +423,6 @@
                 <p class="text-center text-sm text-slate-500 sm:col-span-2 lg:col-span-4">Conectando con el sistema de votación...</p>
             </div>
 
-            <div class="mt-10 border-t border-slate-200 pt-6">
-                <div id="admin-panel" class="hidden scroll-mt-24 rounded-3xl border border-slate-200 bg-slate-50 p-5 sm:p-8">
-                    <div class="mb-6">
-                        <span class="text-areandina-green text-xs font-black uppercase tracking-widest">Panel de gestión</span>
-                        <h3 class="mt-1 text-2xl font-extrabold text-valledupar-blue">Administración de votación</h3>
-                        <p class="mt-2 text-sm leading-relaxed text-slate-600">Registra las categorías del certamen, asigna cada participante a una categoría y lleva el registro de los jueces.</p>
-                        <p class="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900">
-                            <i class="fa-solid fa-triangle-exclamation mr-1"></i>
-                            La información se guarda en el servidor. El documento del votante se usa para limitar votos por categoría y no se almacena en claro; esta validación no confirma la identidad con fuentes oficiales.
-                        </p>
-                        <p id="admin-status" role="status" aria-live="polite" class="mt-3 text-sm font-semibold text-slate-600">Inicia sesión para administrar las categorías, participantes y jueces.</p>
-                    </div>
-
-                    <form id="admin-login-form" class="mx-auto max-w-md space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                        <div>
-                            <label for="admin-email" class="mb-1 block text-xs font-bold text-slate-700">Correo del administrador</label>
-                            <input id="admin-email" name="email" type="email" autocomplete="username" required maxlength="254" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-areandina-green">
-                        </div>
-                        <div>
-                            <label for="admin-password" class="mb-1 block text-xs font-bold text-slate-700">Contraseña</label>
-                            <input id="admin-password" name="password" type="password" autocomplete="current-password" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-areandina-green">
-                        </div>
-                        <button type="submit" class="w-full rounded-xl bg-valledupar-navy px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">Iniciar sesión</button>
-                    </form>
-
-                    <div id="admin-forms" class="hidden">
-                        <div class="mb-4 flex justify-end">
-                            <button id="admin-logout" type="button" class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-100">Cerrar sesión</button>
-                        </div>
-                    <div class="grid gap-6 xl:grid-cols-3">
-                        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                            <h4 class="mb-4 font-extrabold text-valledupar-blue"><i class="fa-solid fa-list-check mr-2 text-festival-darkgold"></i>Categorías</h4>
-                            <form id="category-form" class="space-y-3">
-                                <div>
-                                    <label for="category-name" class="mb-1 block text-xs font-bold text-slate-700">Nombre de la categoría</label>
-                                    <input id="category-name" name="name" required maxlength="80" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-festival-gold">
-                                </div>
-                                <div>
-                                    <label for="category-description" class="mb-1 block text-xs font-bold text-slate-700">Descripción (opcional)</label>
-                                    <input id="category-description" name="description" maxlength="160" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-festival-gold">
-                                </div>
-                                <button type="submit" class="w-full rounded-xl bg-valledupar-navy px-4 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800">Registrar categoría</button>
-                            </form>
-                            <div class="mt-5">
-                                <h5 class="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-500">Categorías registradas</h5>
-                                <ul id="category-list" class="space-y-2" aria-live="polite"></ul>
-                            </div>
-                        </article>
-
-                        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                            <h4 class="mb-4 font-extrabold text-valledupar-blue"><i class="fa-solid fa-users mr-2 text-areandina-green"></i>Participantes</h4>
-                            <form id="participant-form" class="space-y-3">
-                                <div>
-                                    <label for="participant-name" class="mb-1 block text-xs font-bold text-slate-700">Nombre del participante</label>
-                                    <input id="participant-name" name="name" required maxlength="100" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-areandina-green">
-                                </div>
-                                <div>
-                                    <label for="participant-category" class="mb-1 block text-xs font-bold text-slate-700">Categoría</label>
-                                    <select id="participant-category" name="categoryId" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-areandina-green"></select>
-                                </div>
-                                <button id="participant-submit" type="submit" class="w-full rounded-xl bg-areandina-green px-4 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-700">Registrar participante</button>
-                            </form>
-                            <div class="mt-5">
-                                <h5 class="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-500">Participantes registrados</h5>
-                                <ul id="participant-list" class="space-y-2" aria-live="polite"></ul>
-                            </div>
-                        </article>
-
-                        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                            <h4 class="mb-4 font-extrabold text-valledupar-blue"><i class="fa-solid fa-scale-balanced mr-2 text-areandina-magenta"></i>Jueces</h4>
-                            <form id="judge-form" class="space-y-3">
-                                <div>
-                                    <label for="judge-name" class="mb-1 block text-xs font-bold text-slate-700">Nombre del juez</label>
-                                    <input id="judge-name" name="name" required maxlength="100" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-areandina-magenta">
-                                </div>
-                                <div>
-                                    <label for="judge-specialty" class="mb-1 block text-xs font-bold text-slate-700">Especialidad (opcional)</label>
-                                    <input id="judge-specialty" name="specialty" maxlength="100" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-areandina-magenta">
-                                </div>
-                                <button type="submit" class="w-full rounded-xl bg-areandina-magenta px-4 py-2.5 text-sm font-bold text-white transition hover:bg-pink-700">Registrar juez</button>
-                            </form>
-                            <div class="mt-5">
-                                <h5 class="mb-2 text-xs font-extrabold uppercase tracking-wide text-slate-500">Jueces registrados</h5>
-                                <ul id="judge-list" class="space-y-2" aria-live="polite"></ul>
-                            </div>
-                        </article>
-                    </div>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 
@@ -658,8 +568,6 @@
         const API_BASE_URL = document.querySelector('meta[name="festival-api-url"]').content.trim().replace(/\/$/, '');
         let cedulaValidada = false;
         let cedulaActual = '';
-        let adminToken = '';
-        let adminData = { categories: [], judges: [] };
         let votingCategories = [];
 
         function toggleNavigation() {
@@ -680,17 +588,6 @@
             }
         }
 
-        function toggleAdminPanel() {
-            const panel = document.getElementById('admin-panel');
-            const button = document.getElementById('admin-toggle');
-            const isExpanded = button.getAttribute('aria-expanded') === 'true';
-            panel.classList.toggle('hidden', isExpanded);
-            button.setAttribute('aria-expanded', String(!isExpanded));
-            if (!isExpanded) {
-                panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
-
         async function apiRequest(path, options = {}) {
             if (!API_BASE_URL) {
                 throw new Error('El backend no está configurado. Define meta[name="festival-api-url"] con la URL de la API.');
@@ -700,10 +597,6 @@
             if (options.body !== undefined) {
                 headers['Content-Type'] = 'application/json';
             }
-            if (adminToken) {
-                headers.Authorization = `Bearer ${adminToken}`;
-            }
-
             const response = await fetch(`${API_BASE_URL}${path}`, {
                 method: options.method || 'GET',
                 headers,
@@ -713,57 +606,15 @@
             if (!response.ok) {
                 const error = new Error(payload?.error || `La solicitud falló (${response.status}).`);
                 error.status = response.status;
-                if (response.status === 401 && adminToken && path.startsWith('/admin/')) {
-                    adminToken = '';
-                    document.getElementById('admin-forms').classList.add('hidden');
-                    document.getElementById('admin-login-form').classList.remove('hidden');
-                }
                 throw error;
             }
             return payload;
-        }
-
-        function setAdminStatus(message, isError = false) {
-            const status = document.getElementById('admin-status');
-            status.textContent = message;
-            status.className = `mt-3 text-sm font-semibold ${isError ? 'text-red-700' : 'text-slate-600'}`;
         }
 
         function setVoteStatus(message, isError = false) {
             const status = document.getElementById('cedula-status');
             status.textContent = message;
             status.className = `text-[11px] mt-2 font-bold ${isError ? 'text-red-600' : 'text-emerald-700'}`;
-        }
-
-        function addAdminListItem(container, title, detail, id, type) {
-            const item = document.createElement('li');
-            item.className = 'flex items-start justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm';
-
-            const text = document.createElement('span');
-            text.className = 'min-w-0';
-            const name = document.createElement('strong');
-            name.className = 'block break-words text-slate-800';
-            name.textContent = title;
-            text.appendChild(name);
-            if (detail) {
-                const description = document.createElement('span');
-                description.className = 'mt-0.5 block break-words text-xs text-slate-500';
-                description.textContent = detail;
-                text.appendChild(description);
-            }
-
-            item.appendChild(text);
-            if (id && type) {
-                const remove = document.createElement('button');
-                remove.type = 'button';
-                remove.dataset.adminDelete = type;
-                remove.dataset.recordId = id;
-                remove.className = 'shrink-0 rounded-lg px-2 py-1 text-xs font-bold text-red-700 transition hover:bg-red-100';
-                remove.setAttribute('aria-label', `Eliminar ${title}`);
-                remove.textContent = 'Eliminar';
-                item.appendChild(remove);
-            }
-            container.appendChild(item);
         }
 
         function renderVotingCategories(categories) {
@@ -869,69 +720,6 @@
             });
         }
 
-        function renderAdminData() {
-            const categoryList = document.getElementById('category-list');
-            const participantList = document.getElementById('participant-list');
-            const judgeList = document.getElementById('judge-list');
-            const categorySelect = document.getElementById('participant-category');
-            const participantSubmit = document.getElementById('participant-submit');
-
-            categoryList.replaceChildren();
-            participantList.replaceChildren();
-            judgeList.replaceChildren();
-            categorySelect.replaceChildren();
-
-            const placeholder = document.createElement('option');
-            placeholder.value = '';
-            placeholder.textContent = 'Selecciona una categoría';
-            placeholder.disabled = true;
-            placeholder.selected = true;
-            categorySelect.appendChild(placeholder);
-
-            if (adminData.categories.length === 0) {
-                addAdminListItem(categoryList, 'Aún no hay categorías', 'Registra una para habilitar participantes.', '', '');
-            } else {
-                adminData.categories.forEach(category => {
-                    const participants = Array.isArray(category.participants) ? category.participants : [];
-                    addAdminListItem(categoryList, category.name, `${category.description || 'Sin descripción'} · ${participants.length} participante(s)`, category.id, 'category');
-                    const option = document.createElement('option');
-                    option.value = category.id;
-                    option.textContent = category.name;
-                    categorySelect.appendChild(option);
-                    participants.forEach(participant => {
-                        addAdminListItem(participantList, participant.name, category.name, participant.id, 'participant');
-                    });
-                });
-            }
-
-            if (adminData.categories.every(category => !category.participants?.length)) {
-                addAdminListItem(participantList, 'Aún no hay participantes', '', '', '');
-            }
-
-            if (adminData.judges.length === 0) {
-                addAdminListItem(judgeList, 'Aún no hay jueces', '', '', '');
-            } else {
-                adminData.judges.forEach(judge => {
-                    addAdminListItem(judgeList, judge.name, judge.specialty || 'Sin especialidad registrada', judge.id, 'judge');
-                });
-            }
-
-            participantSubmit.disabled = adminData.categories.length === 0;
-            participantSubmit.classList.toggle('opacity-50', participantSubmit.disabled);
-            participantSubmit.classList.toggle('cursor-not-allowed', participantSubmit.disabled);
-        }
-
-        async function refreshAdminData() {
-            const [categories, judges] = await Promise.all([
-                apiRequest('/admin/categories'),
-                apiRequest('/admin/judges')
-            ]);
-            adminData = { categories, judges };
-            renderAdminData();
-            votingCategories = categories;
-            renderVotingCategories(votingCategories);
-        }
-
         async function loadVotingCategories() {
             const grid = document.getElementById('voting-categories-grid');
             try {
@@ -946,112 +734,6 @@
                 setVoteStatus('No se pudo conectar con el sistema de votación.', true);
             }
         }
-
-        document.getElementById('admin-login-form').addEventListener('submit', async event => {
-            event.preventDefault();
-            const form = event.currentTarget;
-            const formData = new FormData(form);
-            setAdminStatus('Validando acceso...');
-            try {
-                const result = await apiRequest('/auth/login', {
-                    method: 'POST',
-                    body: { email: formData.get('email'), password: formData.get('password') }
-                });
-                adminToken = result.token;
-                form.classList.add('hidden');
-                document.getElementById('admin-forms').classList.remove('hidden');
-                form.reset();
-                await refreshAdminData();
-                setAdminStatus('Sesión iniciada. Los cambios se guardan en el servidor.');
-            } catch (error) {
-                setAdminStatus(error.message, true);
-            }
-        });
-
-        document.getElementById('admin-logout').addEventListener('click', () => {
-            adminToken = '';
-            adminData = { categories: [], judges: [] };
-            document.getElementById('admin-forms').classList.add('hidden');
-            document.getElementById('admin-login-form').classList.remove('hidden');
-            document.getElementById('admin-login-form').reset();
-            setAdminStatus('Sesión cerrada.');
-        });
-
-        document.getElementById('category-form').addEventListener('submit', async event => {
-            event.preventDefault();
-            const form = event.currentTarget;
-            const formData = new FormData(form);
-            const name = formData.get('name').trim();
-            try {
-                await apiRequest('/admin/categories', {
-                    method: 'POST',
-                    body: { name, description: formData.get('description').trim() }
-                });
-                form.reset();
-                await refreshAdminData();
-                setAdminStatus(`Categoría "${name}" registrada.`);
-            } catch (error) {
-                setAdminStatus(error.message, true);
-            }
-        });
-
-        document.getElementById('participant-form').addEventListener('submit', async event => {
-            event.preventDefault();
-            const form = event.currentTarget;
-            const formData = new FormData(form);
-            const name = formData.get('name').trim();
-            const categoryId = formData.get('categoryId');
-            try {
-                await apiRequest(`/admin/categories/${encodeURIComponent(categoryId)}/participants`, {
-                    method: 'POST',
-                    body: { name }
-                });
-                form.reset();
-                await refreshAdminData();
-                setAdminStatus(`Participante "${name}" registrado en su categoría.`);
-            } catch (error) {
-                setAdminStatus(error.message, true);
-            }
-        });
-
-        document.getElementById('judge-form').addEventListener('submit', async event => {
-            event.preventDefault();
-            const form = event.currentTarget;
-            const formData = new FormData(form);
-            const name = formData.get('name').trim();
-            try {
-                await apiRequest('/admin/judges', {
-                    method: 'POST',
-                    body: { name, specialty: formData.get('specialty').trim() }
-                });
-                form.reset();
-                await refreshAdminData();
-                setAdminStatus(`Juez "${name}" registrado.`);
-            } catch (error) {
-                setAdminStatus(error.message, true);
-            }
-        });
-
-        document.getElementById('admin-panel').addEventListener('click', async event => {
-            const button = event.target.closest('button[data-admin-delete]');
-            if (!button) return;
-
-            const { adminDelete: type, recordId } = button.dataset;
-            const paths = {
-                category: `/admin/categories/${encodeURIComponent(recordId)}`,
-                participant: `/admin/participants/${encodeURIComponent(recordId)}`,
-                judge: `/admin/judges/${encodeURIComponent(recordId)}`
-            };
-            if (!paths[type]) return;
-
-            try {
-                await apiRequest(paths[type], { method: 'DELETE' });
-                await refreshAdminData();
-                setAdminStatus('Registro eliminado.');
-            } catch (error) {
-                setAdminStatus(error.message, true);
-            }
-        });
 
         async function initializeVotingModule() {
             await loadVotingCategories();
