@@ -37,6 +37,9 @@
         }
     </script>
     <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -81,13 +84,13 @@
             </nav>
 
             <div class="flex shrink-0 items-center gap-2">
-                <a href="admin.html" target="_blank" rel="noopener noreferrer" aria-label="Administrar votación (se abre en una pestaña nueva)" class="inline-flex shrink-0 items-center gap-2 rounded-full bg-valledupar-navy px-3 py-2 text-xs font-bold text-white transition hover:bg-slate-800 sm:px-4">
-                    <i class="fa-solid fa-gear"></i><span class="hidden sm:inline">Administrar votación</span>
-                </a>
-                <button onclick="toggleModal('modal-salud')" aria-label="Ver puntos de salud y auxilio" class="flex items-center gap-2 rounded-full bg-valledupar-red px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-red-800">
+                <button onclick="toggleModal('modal-salud')" aria-label="Ver puntos de salud y auxilio" aria-controls="modal-salud" class="flex items-center gap-2 rounded-full bg-valledupar-red px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-red-800">
                     <i class="fa-solid fa-kit-medical text-sm"></i>
                     <span class="hidden sm:inline">Puntos de auxilio</span>
                 </button>
+                <a href="admin.html" target="_blank" rel="noopener noreferrer" aria-label="Administración (se abre en una pestaña nueva)" class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-valledupar-navy text-[10px] font-bold text-white transition hover:bg-slate-800 sm:h-auto sm:w-auto sm:gap-1 sm:px-2 sm:py-1">
+                    <i class="fa-solid fa-gear"></i><span class="hidden sm:inline">Administración</span>
+                </a>
                 <button id="menu-toggle" type="button" aria-controls="mobile-navigation" aria-expanded="false" aria-label="Abrir menú" onclick="toggleNavigation()" class="flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 text-valledupar-navy transition hover:border-festival-gold lg:hidden">
                     <i class="fa-solid fa-bars text-lg"></i>
                 </button>
@@ -112,7 +115,7 @@
                 <div class="flex items-center gap-2 font-bold text-lg">
                     <i class="fa-solid fa-shield-heart text-xl"></i> Puntos de Auxilio, Cruz Roja & Salud
                 </div>
-                <button onclick="toggleModal('modal-salud')" class="text-white/80 hover:text-white text-xl font-bold">&times;</button>
+                <button onclick="toggleModal('modal-salud')" aria-label="Cerrar puntos de auxilio" class="text-white/80 hover:text-white text-xl font-bold">&times;</button>
             </div>
             <div class="p-6 space-y-4">
                 <p class="text-xs text-slate-600">Dispositivo coordinado por la Alcaldía de Valledupar, Cruz Roja Colombiana y Defensa Civil durante las festividades del Festival Vallenato.</p>
@@ -267,7 +270,7 @@
             </div>
             
             <div class="relative w-full rounded-2xl overflow-hidden shadow-xl bg-slate-900 aspect-video max-h-[480px]">
-                <iframe class="w-full h-full" src="https://www.youtube.com/embed/EPPzudYFSoM" title="Posesión y Actos Protocolarios Gobernación del Cesar" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <iframe class="w-full h-full" src="https://www.youtube.com/embed/EPPzudYFSoM" title="Posesión y Actos Protocolarios Gobernación del Cesar" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
         </div>
     </section>
@@ -312,7 +315,7 @@
                         <i class="fa-solid fa-circle-check text-areandina-green text-base shrink-0 mt-0.5"></i>
                         <div>
                             <strong class="block text-slate-900">Balneario Hurtado / Río Guatapurí:</strong>
-                            <span>Econsectación cultural, actividades folclóricas y encuentros gastronómicos comunitarios.</span>
+                            <span>Presentaciones culturales, actividades folclóricas y encuentros gastronómicos comunitarios.</span>
                         </div>
                     </li>
                 </ul>
@@ -410,12 +413,12 @@
                     <i class="fa-solid fa-id-card text-areandina-green mr-1"></i> Ingrese su Cédula de Ciudadanía (Validación de Voto Único):
                 </label>
                 <div class="flex gap-2">
-                    <input type="text" id="cedula-input" placeholder="Ej: 1065123456" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-areandina-green bg-white">
+                    <input type="text" id="cedula-input" inputmode="numeric" autocomplete="off" aria-describedby="cedula-status" placeholder="Ej: 1065123456" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-areandina-green bg-white">
                     <button onclick="validarCedula()" class="bg-valledupar-blue hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-xl text-xs transition shrink-0">
                         Validar
                     </button>
                 </div>
-                <p id="cedula-status" class="text-[11px] mt-2 font-semibold text-slate-500">Ingrese su número para habilitar los botones de votación.</p>
+                <p id="cedula-status" role="status" aria-live="polite" class="text-[11px] mt-2 font-semibold text-slate-500">Ingrese su número para habilitar los botones de votación.</p>
             </div>
 
             <!-- Tarjetas de Categorías con Insignias Culturales -->
@@ -568,8 +571,6 @@
         const API_BASE_URL = document.querySelector('meta[name="festival-api-url"]').content.trim().replace(/\/$/, '');
         let cedulaValidada = false;
         let cedulaActual = '';
-        let votingCategories = [];
-
         function toggleNavigation() {
             const navigation = document.getElementById('mobile-navigation');
             const button = document.getElementById('menu-toggle');
@@ -643,7 +644,7 @@
 
                 const icon = document.createElement('div');
                 icon.className = `mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full text-xl text-white shadow ${[
-                    'bg-gradient-gold',
+                    'gradient-gold',
                     'bg-gradient-to-tr from-areandina-green to-emerald-500',
                     'bg-gradient-to-tr from-valledupar-blue to-indigo-600',
                     'bg-gradient-to-tr from-areandina-magenta to-pink-600'
@@ -723,8 +724,8 @@
         async function loadVotingCategories() {
             const grid = document.getElementById('voting-categories-grid');
             try {
-                votingCategories = await apiRequest('/voting/categories');
-                renderVotingCategories(votingCategories);
+                const categories = await apiRequest('/voting/categories');
+                renderVotingCategories(categories);
             } catch (error) {
                 grid.replaceChildren();
                 const message = document.createElement('p');
@@ -735,11 +736,7 @@
             }
         }
 
-        async function initializeVotingModule() {
-            await loadVotingCategories();
-        }
-
-        initializeVotingModule();
+        loadVotingCategories();
 
         function validarCedula() {
             const input = document.getElementById('cedula-input');
